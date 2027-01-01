@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Colour Compass: Which Colour Are You?</title>
+<meta name="description" content="A free 10-question colour personality test. Find out if you are Red, Yellow, Green or Blue.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f3ee;--card:#fffdf9;--ink:#14110f;--mut:#6f685f;--line:#ddd5ca;--dis:#bdb6ab;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root{--bg:#14110f;--card:#1e1b17;--ink:#f5efe6;--mut:#a79f93;--line:#38322b;--dis:#4a443c}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,Helvetica,Arial,sans-serif;line-height:1.55;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.hd{max-width:760px;margin:0 auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.01em;cursor:pointer;background:none;border:0;color:var(--ink);font-size:1.05rem;padding:0}
+.logo i,.dots i{display:inline-block;width:12px;height:12px;border-radius:50%}
+.qrbtn{background:transparent;color:var(--ink);border:1.5px solid var(--ink);border-radius:30px;padding:8px 16px;font:inherit;font-weight:600;font-size:.9rem;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:8px 20px 40px}
+h1{font-size:clamp(2.2rem,7vw,3.4rem);line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:.3em 0}
+h2{letter-spacing:-.02em;font-weight:800;line-height:1.2}
+.lead{font-size:1.15rem;color:var(--mut);max-width:560px}
+button{font:inherit;cursor:pointer}
+.pill{background:var(--ink);color:var(--bg);border:0;border-radius:40px;padding:15px 30px;font-weight:700;font-size:1.05rem}
+.pill:disabled{background:var(--dis);color:#fff;cursor:not-allowed}
+.lab{font-size:.75rem;letter-spacing:.16em;font-weight:700;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}.cc b{display:block;margin:8px 0 2px;font-size:1.1rem}
+.sw{width:100%;height:8px;border-radius:8px}
+section{margin-top:44px}
+.meta{display:flex;justify-content:space-between;margin-top:10px}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0 26px}.bar b{display:block;height:100%;background:var(--ink);border-radius:6px;transition:width .3s}
+.q{font-size:clamp(1.6rem,5vw,2.2rem);margin:0 0 20px}
+.opt{display:flex;gap:16px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:17px 18px;margin:10px 0;font-size:1.02rem;align-items:baseline}
+.opt .L{font-weight:800;color:var(--mut);min-width:14px}
+.opt:hover{border-color:var(--ink)}
+.opt.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.opt.sel .L{color:var(--dis)}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+.link{background:none;border:0;color:var(--mut);font-weight:600;text-decoration:underline}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.hero{border-radius:18px;padding:22px;color:#fff;margin-bottom:16px}.hero h2{font-size:1.9rem;margin:.1em 0}
+.row{display:flex;align-items:center;gap:10px;margin:9px 0}.row span:first-child{width:64px;font-weight:700}.row span:last-child{width:42px;text-align:right}
+.track{flex:1;height:14px;background:var(--line);border-radius:10px;overflow:hidden}.track b{display:block;height:100%;width:0;transition:width .8s}
+ul{padding-left:20px;margin:6px 0}.tag{display:inline-block;font-size:.85rem;border-radius:20px;padding:2px 10px;color:#fff}
+.mut{color:var(--mut)}.center{text-align:center}.note{font-size:.82rem;color:var(--mut);margin-top:40px}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+#ov .card{max-width:420px;width:100%}#qrbox{background:#fff;padding:16px;border-radius:16px;display:inline-block}
+
+.rv{min-height:calc(100svh - 64px);display:flex;align-items:center;color:#faf3ea}
+.rv .in{max-width:900px;margin:0 auto;padding:40px 20px;width:100%}
+.big{font-family:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;font-weight:900;font-size:clamp(4.5rem,24vw,12rem);line-height:.95;letter-spacing:-.04em;margin:10px 0 18px}
+.rv p{font-size:1.15rem;max-width:520px;margin:.5em 0}
+.it,.ser{font-family:Georgia,"Times New Roman",serif;font-style:italic}
+.rv .it{font-size:1.35rem}
+.arr{background:none;border:0;color:inherit;font-size:2rem;margin-top:18px;padding:0}
+.wrap{max-width:900px;margin:0 auto;padding:56px 20px}
+.h2{font-size:clamp(1.9rem,6vw,3rem);font-weight:900;letter-spacing:-.035em;line-height:1.08;margin:.3em 0 .5em}
+.chip{display:inline-block;color:#fff;border-radius:12px;padding:0 .25em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:34px}
+@media(max-width:640px){.cols{grid-template-columns:1fr}}
+.cols .lab{padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.li{padding:16px 0;border-bottom:1px solid var(--line)}
+.li b{font-size:1.25rem;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}.li b i{width:10px;height:10px;border-radius:50%}
+.li span{color:var(--mut);display:block;margin-top:4px}
+.ch{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}.ch em{font-style:normal;font-weight:900;font-size:1.4rem;color:var(--mut)}
+.tint{background:color-mix(in srgb,var(--tc) 20%,var(--bg))}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:24px}
+.qc{background:var(--card);border-radius:20px;padding:22px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.qc u{display:block;text-decoration:none;font-family:Georgia,serif;font-style:italic;font-size:2.2rem;line-height:1;color:var(--tc)}
+.dash{display:flex;gap:8px;margin-bottom:18px}.dash i{width:40px;height:5px;border-radius:5px}
+.dk{background:#14110f;color:#f5efe6;border-radius:24px;padding:36px 28px;border-top:8px solid;border-image:linear-gradient(90deg,#e5383b 25%,#f2b705 25% 50%,#2e9e5b 50% 75%,#2f6fdb 75%) 1}
+.dk .pill{background:#f5efe6;color:#14110f;margin-top:10px}
+
+.hd{flex-wrap:wrap;gap:10px}
+html[lang=ar] *{letter-spacing:0!important}
+html[lang=ar] .it,html[lang=ar] .ser{font-style:normal}
+html[lang=ar] body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",system-ui,Arial,sans-serif}
+html[lang=ar] .big{font-family:"Segoe UI Black","Segoe UI",Tahoma,system-ui,sans-serif}
+html[dir=rtl] .opt{text-align:right}
+</style>
+</head>
+<body>
+<header class="hd"><button class="logo" id="lg"></button><div style="display:flex;gap:8px"><button class="qrbtn" id="lgb">العربية</button><button class="qrbtn" id="qrb">Show QR code</button></div></header>
+<main id="app"></main>
+<div id="full" style="display:none"></div>
+<div id="ov"><div class="card center"><h2>Scan to take the test</h2><p class="mut">Point your phone camera at the code</p><div id="qrbox"></div><p class="mut" id="qrurl" style="word-break:break-all;font-size:.85rem"></p><button class="pill" id="qrc" style="margin-top:12px">Close</button></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+var C={R:{n:"Red",c:"#e5383b",t:"The Decisive Leader",d:"You love results, speed and taking charge. You decide fast and like to hold the steering wheel. People see you as strong, direct and confident.",s:["Leadership and decisiveness","Focus on the goal","Courage in confrontation"],w:["You may come across as rushed or harsh","You sometimes forget to listen"],tip:"To work well with a Red: be brief, be clear and get straight to the outcome."},
+Y:{n:"Yellow",c:"#f2b705",t:"The Social Spark",d:"Your energy is high and you love people, new ideas and fun. You can lift any group and break the ice with ease.",s:["Charisma and communication","Enthusiasm and optimism","Creativity"],w:["You may get distracted or skip details","Routine bores you quickly"],tip:"To work well with a Yellow: let them talk and keep the mood positive."},
+G:{n:"Green",c:"#2e9e5b",t:"The Calm Supporter",d:"You value stability and harmony. You are patient, loyal and you listen more than you speak. People feel at ease around you and trust you.",s:["Patience and loyalty","Excellent listening","Teamwork and peace"],w:["You may hesitate or avoid confrontation","You might stay quiet when something bothers you"],tip:"To work well with a Green: give them time to think and never rush them."},
+B:{n:"Blue",c:"#2f6fdb",t:"The Careful Analyst",d:"You like facts, order and quality. You think before you speak and check the details. People rely on you for accuracy.",s:["Analysis and precision","Planning and organisation","Commitment to quality"],w:["You may be too critical of yourself and others","Analysis can slow your decisions"],tip:"To work well with a Blue: bring facts and numbers, and be precise."}};
+var Q=[
+["Your team keeps going in circles about how to split up a big task. What is your instinct?",["R","Propose a split and ask everyone to commit to it"],["Y","Brainstorm out loud until something exciting appears"],["G","Ask who prefers what and find a split nobody minds"],["B","List what the task needs and match the parts to the people"]],
+["Halfway through, the rules of an assignment get changed. What grabs your attention first?",["B","What exactly is different and what it breaks"],["R","Choosing the quickest way to adapt and moving on"],["G","Protecting the parts that were already working for the team"],["Y","The fresh angles this twist might open up"]],
+["Two friends want different films for movie night. What do you tend to do?",["G","Suggest a compromise film both would enjoy"],["B","Ask each why they picked theirs, then weigh the reviews"],["R","Announce my pick and get the tickets booked"],["Y","Joke around and throw in a wild third option"]],
+["You are organising a birthday surprise. Which job do you grab?",["Y","Dreaming up the fun surprise moments"],["G","Making sure each guest feels included and comfortable"],["B","Researching venues, budgets and timings"],["R","Locking in the venue and date so it is settled"]],
+["You must tell a classmate their part of the work is late. How do you open?",["B","Point to the exact dates and what is missing"],["Y","Chat casually first, then ease into it"],["G","Ask how they are doing and whether they need support"],["R","State it plainly and ask for a new deadline"]],
+["You arrive at a conference where you only know the organiser. What is your pattern?",["G","Stay with one or two people and talk properly"],["Y","Float around and meet as many people as possible"],["R","Walk up to whoever looks interesting and introduce myself"],["B","Find someone who knows a topic I like and dig into it"]],
+["You are pitching an idea to a small group. How does it usually go?",["R","Open with the bottom line and the action I want"],["B","Walk through the evidence step by step"],["Y","Tell a story and add thoughts as they come to me"],["G","Go gently, pause often and invite reactions"]],
+["When stress piles up, what do you notice in yourself?",["Y","I get scattered and talk faster"],["R","I get impatient and want decisions now"],["B","I over-check and hesitate without more data"],["G","I go quiet and struggle to refuse requests"]],
+["You have a boring, repetitive chore. How do you get through it?",["B","Follow a fixed checklist and tick things off"],["Y","Turn it into a game or put on music"],["G","Fall into a calm rhythm and keep a steady pace"],["R","Set a tight timer and blast through it"]],
+["A colleague suggests redoing a familiar process. What do you wonder first?",["G","How will it change our everyday routine?"],["R","Can we test it fast and judge by the results?"],["B","What proof is there that it really works?"],["Y","What exciting things could it lead to?"]],
+];
+
+var app=document.getElementById("app"),ov=document.getElementById("ov"),i=0,ans=[],ord=[],K=["R","Y","G","B"];
+function shuf(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
+function dots(){return K.map(function(k){return '<i style="background:'+C[k].c+'"></i>'}).join("")}
+document.getElementById("lg").innerHTML=dots()+' Colour Compass';
+var bl={R:"Moves things forward.",Y:"Brings energy to a room.",G:"Keeps the team steady.",B:"Checks that it is right."};
+function home(){document.getElementById("full").style.display="none";app.style.display="";i=0;ans=[];ord=[];
+app.innerHTML='<h1>'+T("Four colours. One quick look at how you really act.")+'</h1><p class="lead">'+T("Ten everyday situations, about two minutes. Pick what sounds most like you and find out which colour leads your behaviour.")+'</p><button class="pill" id="go">'+T("Start the test")+'</button>'+
+'<section><div class="lab">'+T("The four colours")+'</div><h2>'+T("Different people want different things from the same conversation.")+'</h2><div class="grid">'+K.map(function(k){return '<div class="cc"><div class="sw" style="background:'+C[k].c+'"></div><b>'+C[k].n+'</b><span class="mut">'+T(bl[k])+'</span></div>'}).join("")+'</div></section>'+
+'<section><h2>'+T("A language, not a label.")+'</h2><p class="lead">'+T("Nobody is only one colour. Most people mix two or three, and the mix shifts with pressure and company. Treat the result as a starting point for conversation.")+'</p><button class="pill" id="go2">'+T("Find my colour")+'</button></section>'+
+'<p class="note">'+T("Inspired by the Red, Yellow, Green and Blue (DISC) behavioural model and Thomas Erikson’s book Surrounded by Idiots. Not affiliated with the book or its publisher. A quick check for learning and fun, not a diagnosis.")+'</p>';
+document.getElementById("go").onclick=document.getElementById("go2").onclick=ask;window.scrollTo(0,0)}
+function ask(){var q=Q[i],rf=q[1]==="r",o=rf?q.slice(3).map(function(t){return [null,t]}):(ord[i]=(ord[i]||shuf(q.slice(1))).map(function(x){return [x[0],optText(q,x[0])]}));
+app.innerHTML='<div class="meta"><span class="lab">'+T("Discover your primary colour")+'</span><span class="lab">'+(i+1)+' / '+Q.length+'</span></div><div class="bar"><b style="width:'+((i+1)/Q.length*100)+'%"></b></div><h2 class="q">'+q[0]+'</h2>'+'<div id="opts"></div><div class="foot"><button class="link" id="bk" '+(i?'':'style="visibility:hidden"')+'>'+T("Back")+'</button><button class="pill" id="nx" disabled>'+T(i===Q.length-1?"See my colour":"Next")+'</button></div>';
+var box=document.getElementById("opts"),nx=document.getElementById("nx");
+function mark(){[].forEach.call(box.children,function(b,n){b.className="opt"+(ans[i]===n?" sel":"")});nx.disabled=ans[i]===undefined}
+o.forEach(function(x,n){var b=document.createElement("button");b.innerHTML='<span class="L">'+(lang==="ar"?"أبجدهوز":"ABCDEFG").charAt(n)+'</span><span></span>';b.lastChild.textContent=x[1];b.onclick=function(){ans[i]=n;mark()};box.appendChild(b)});mark();
+nx.onclick=function(){i++;i<Q.length?ask():res()};document.getElementById("bk").onclick=function(){i--;ask()};window.scrollTo(0,0)}
+var X={
+R:{tc:"#e5383b",lead:"You lean toward speed, clarity and getting things done. When a goal is in sight, you like to take the wheel.",
+s:[["Takes charge","You can commit to a direction without needing every answer."],["Plain-spoken","People know where they stand with you."],["Goal-driven","Your eyes stay on the finish line."]],
+w:["Your pace can leave slower thinkers feeling rushed.","Plain talk may land as harsh with people who read between the lines.","When the goal feels obvious, you may skip over how others are feeling."],
+q:["Everyone is still discussing options and you already know which one you would pick.","A friend tells a long backstory before the point, and you quietly wish they would skip ahead.","As a deadline nears you get sharper and tougher, and others may feel the heat more than you do."]},
+Y:{tc:"#f2b705",lead:"You bring energy, ideas and people together. You do your best work when things feel lively and connected.",
+s:[["Magnetic","You draw people in and make them feel welcome."],["Idea-rich","New possibilities come to you faster than plans do."],["Upbeat","You lift the mood when things get heavy."]],
+w:["Your excitement can run ahead of the details.","Long routines may drain you faster than they drain others.","Thinking out loud can overwhelm quieter people."],
+q:["You walk into a room and end up chatting with someone you have only just met.","A great idea hits mid-meeting and you cannot wait to share it.","A dull task turns into a playlist and a mini competition just to get you through it."]},
+G:{tc:"#2e9e5b",lead:"You value calm, loyalty and a team that works well together. People tend to feel safe around you.",
+s:[["Steady","You stay level when others get rattled."],["Good listener","People feel heard when they talk to you."],["Dependable","Others know you will follow through."]],
+w:["You may say yes when you mean no.","Quick changes can unsettle you more than you show.","Holding back your view can leave others guessing what you want."],
+q:["Everyone seems to disagree and you quietly look for a middle path.","A plan flips overnight and you need a moment to catch up.","You notice a friend is a bit off and you ask if they are okay before anyone else does."]},
+B:{tc:"#2f6fdb",lead:"You like facts, structure and doing things properly. You think before you speak and care about getting it right.",
+s:[["Thorough","You catch details that others miss."],["Logical","You weigh the evidence before drawing conclusions."],["High standards","You care about the quality of what you produce."]],
+w:["You may take longer to decide because you want more information.","High standards can come across as criticism.","Skipping the small talk can make you seem distant."],
+q:["Someone quotes a number and you want to know where it came from.","A project starts with no plan and you can already see where it will go wrong.","You re-read a message three times before you send it."]}};
+function res(){var sc={R:0,Y:0,G:0,B:0},refl=[];
+Q.forEach(function(q,n){sc[ord[n][ans[n]][0]]++});
+var k=K.slice().sort(function(a,b){return sc[b]-sc[a]}),p=k[0],s2=k[1],P=C[p],S=C[s2],E=X[p],tie=sc[p]===sc[s2];
+var bars=k.map(function(x){var v=Math.round(sc[x]/10*100);return '<div class="row"><span>'+C[x].n+'</span><div class="track"><b data-w="'+v+'" style="background:'+C[x].c+'"></b></div><span>'+v+'%</span></div>'}).join("");
+var h='<section class="rv" style="background:'+P.c+'"><div class="in"><div class="lab">'+T("Your result is...")+'</div><div class="big">'+P.n.toUpperCase()+'</div><p>'+T("This is the colour that showed up most often in your answers.")+'</p><p class="it">'+P.t+''+T(". Let us see what that means.")+'</p><button class="arr" id="dn" aria-label="'+T("Scroll down")+'">↓</button></div></section>'+
+'<section id="s2"><div class="wrap"><div class="lab mut">'+T("Your strongest colour")+'</div><h2 class="h2">'+T("Your answers lean most toward")+' <span class="chip" style="background:'+P.c+'">'+P.n+'</span></h2><p class="lead">'+E.lead+'</p><p>'+P.d+'</p><div class="cols"><div><div class="lab">'+T("3 likely strengths")+'</div>'+E.s.map(function(x){return '<div class="li"><b><i style="background:'+P.c+'"></i>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("")+'</div><div><div class="lab">'+T("3 common challenges")+'</div>'+E.w.map(function(x,n){return '<div class="ch"><em>0'+(n+1)+'</em><span>'+x+'</span></div>'}).join("")+'</div></div></div></section>'+
+'<section class="tint" style="--tc:'+P.c+'"><div class="wrap"><h2 class="h2">'+(lang==="ar"?"إذا كان "+P.n+" قوياً فيك، فقد يبدو لك هذا مألوفاً…":"If "+P.n+" is strong in you, this may sound familiar…")+'</h2><div class="qs">'+E.q.map(function(x){return '<div class="qc"><u>“</u>'+x+'</div>'}).join("")+'</div></div></section>'+
+'<section><div class="wrap"><div class="dash">'+K.map(function(x){return '<i style="background:'+C[x].c+'"></i>'}).join("")+'</div><h3>'+T("Working with you")+'</h3><p>'+P.tip+'</p></div></section>'+
+'<section><div class="wrap" style="padding-top:0"><div class="dk"><h2 class="h2" style="margin-top:0">'+T("One colour is only part of the story. ")+'<span class="ser" style="font-weight:400">'+T("The mix matters.")+'</span></h2><p>'+T("This quick result shows which colour led in your answers. Two people with the same top colour can still handle decisions, disagreement and change very differently, depending on their other colours and the situation they are in.")+'</p><p>'+T("Treat it as a conversation starter, not a label. Compare results with the people around you and notice where you differ.")+'</p><button class="pill" id="again">'+T("Retake the test")+'</button></div><p class="note">'+T("Inspired by the DISC model. For learning and fun, not a psychological assessment.")+'</p></div></section>';
+app.style.display="none";var f=document.getElementById("full");f.style.display="block";f.innerHTML=h;
+setTimeout(function(){f.querySelectorAll(".track b").forEach(function(b){b.style.width=b.dataset.w+"%"})},400);
+document.getElementById("dn").onclick=function(){document.getElementById("s2").scrollIntoView({behavior:"smooth"})};
+document.getElementById("again").onclick=home;window.scrollTo(0,0)}
+var lang="en",view="home",EN={C:C,X:X,Q:Q};
+var UI={"Colour Compass": "بوصلة الألوان", "Colour Compass: Which Colour Are You?": "بوصلة الألوان: ما لونك؟", "Show QR code": "اعرض رمز QR", "Scan to take the test": "امسح الرمز لتجرب الاختبار", "Point your phone camera at the code": "وجّه كاميرا هاتفك نحو الرمز", "Close": "إغلاق", "Four colours. One quick look at how you really act.": "أربعة ألوان. نظرة سريعة على طريقة تصرفك الحقيقية.", "Ten everyday situations, about two minutes. Pick what sounds most like you and find out which colour leads your behaviour.": "عشرة مواقف من الحياة اليومية، في حوالي دقيقتين. اختر ما يشبهك أكثر واكتشف أي لون يقود سلوكك.", "Start the test": "ابدأ الاختبار", "The four colours": "الألوان الأربعة", "Different people want different things from the same conversation.": "يريد الناس أشياء مختلفة من المحادثة نفسها.", "Moves things forward.": "يدفع الأمور إلى الأمام.", "Brings energy to a room.": "يُدخل الطاقة إلى المكان.", "Keeps the team steady.": "يحافظ على ثبات الفريق.", "Checks that it is right.": "يتأكد من أن كل شيء صحيح.", "A language, not a label.": "لغة، وليست تصنيفاً.", "Nobody is only one colour. Most people mix two or three, and the mix shifts with pressure and company. Treat the result as a starting point for conversation.": "لا أحد لونٌ واحد فقط. أغلب الناس يجمعون بين لونين أو ثلاثة، ويتغير المزيج مع الضغط ومع من حولهم. اعتبر النتيجة بداية للحوار.", "Find my colour": "اكتشف لوني", "Inspired by the Red, Yellow, Green and Blue (DISC) behavioural model and Thomas Erikson’s book Surrounded by Idiots. Not affiliated with the book or its publisher. A quick check for learning and fun, not a diagnosis.": "مستوحى من نموذج DISC السلوكي (الأحمر والأصفر والأخضر والأزرق) ومن كتاب توماس إريكسون Surrounded by Idiots. غير تابع للكتاب أو لناشره. اختبار سريع للتعلّم والمتعة، وليس تشخيصاً.", "Discover your primary colour": "اكتشف لونك الأساسي", "Back": "رجوع", "Next": "التالي", "See my colour": "اعرض لوني", "Your result is...": "نتيجتك هي...", "This is the colour that showed up most often in your answers.": "هذا هو اللون الذي ظهر أكثر في إجاباتك.", ". Let us see what that means.": ". لنرَ ماذا يعني ذلك.", "Scroll down": "مرّر للأسفل", "Your strongest colour": "لونك الأقوى", "Your answers lean most toward": "إجاباتك تميل أكثر نحو", "3 likely strengths": "3 نقاط قوة محتملة", "3 common challenges": "3 تحديات شائعة", "Working with you": "العمل معك", "One colour is only part of the story. ": "اللون الواحد جزء فقط من القصة. ", "The mix matters.": "المزيج هو المهم.", "This quick result shows which colour led in your answers. Two people with the same top colour can still handle decisions, disagreement and change very differently, depending on their other colours and the situation they are in.": "تُظهر هذه النتيجة السريعة أي لون تصدّر إجاباتك. وقد يتعامل شخصان لهما اللون الأعلى نفسه مع القرارات والخلاف والتغيير بطرق مختلفة جداً، بحسب ألوانهما الأخرى والموقف الذي يمرّان به.", "Treat it as a conversation starter, not a label. Compare results with the people around you and notice where you differ.": "اعتبرها بداية للحوار لا تصنيفاً. قارن نتائجك مع من حولك ولاحظ أين تختلفون.", "Retake the test": "أعد الاختبار", "Inspired by the DISC model. For learning and fun, not a psychological assessment.": "مستوحى من نموذج DISC. للتعلّم والمتعة، وليس تقييماً نفسياً."};
+var AC={"R": ["الأحمر", "القائد الحاسم", "أنت تحب النتائج والسرعة وتولّي القيادة. تتخذ قراراتك بسرعة وتحب أن تمسك بالمقود. يراك الناس قوياً ومباشراً وواثقاً.", "للتعامل مع الأحمر: كن موجزاً وواضحاً واذهب مباشرة إلى النتيجة."], "Y": ["الأصفر", "المحفّز الاجتماعي", "طاقتك عالية وتحب الناس والأفكار الجديدة والمرح. تستطيع أن تحمّس أي مجموعة وتكسر الجمود بسهولة.", "للتعامل مع الأصفر: أتح له فرصة الكلام وحافظ على أجواء إيجابية."], "G": ["الأخضر", "الداعم الهادئ", "تقدّر الاستقرار والانسجام. أنت صبور ومخلص وتستمع أكثر مما تتكلم. يرتاح الناس في وجودك ويثقون بك.", "للتعامل مع الأخضر: امنحه وقتاً ليفكر ولا تضغط عليه."], "B": ["الأزرق", "المحلّل الدقيق", "تحب الحقائق والنظام والجودة. تفكر قبل أن تتكلم وتدقق في التفاصيل. يعتمد عليك الناس في الدقة.", "للتعامل مع الأزرق: أحضر معك حقائق وأرقاماً وكن دقيقاً."]},AX={"R": ["تميل إلى السرعة والوضوح وإنجاز الأمور. وعندما يكون الهدف أمامك تحب أن تتولى القيادة.", [["يتولى القيادة", "يمكنك الالتزام باتجاه معيّن دون انتظار كل الإجابات."], ["صريح وواضح", "الناس يعرفون موقفك معك."], ["مدفوع بالهدف", "عيناك على خط النهاية."]], ["سرعتك قد تجعل من يحتاجون وقتاً أطول يشعرون بالضغط.", "الكلام الصريح قد يبدو قاسياً لمن يقرؤون ما بين السطور.", "حين يبدو لك الهدف واضحاً، قد تتجاهل مشاعر الآخرين."], ["الجميع ما زال يناقش الخيارات وأنت تعرف تماماً أيها ستختار.", "صديق يحكي خلفية طويلة قبل أن يصل إلى الفكرة، وأنت تتمنى بصمت أن يتجاوزها.", "عندما يقترب الموعد النهائي تصبح أحدّ وأكثر حزماً، وقد يشعر الآخرون بالضغط أكثر منك."]], "Y": ["تجمع بين الطاقة والأفكار والناس. وتعطي أفضل ما عندك حين تكون الأجواء حيوية ومترابطة.", [["جذّاب", "تجذب الناس وتشعرهم بالترحيب."], ["غزير الأفكار", "تأتيك الاحتمالات الجديدة أسرع من الخطط."], ["متفائل", "ترفع المزاج حين تثقل الأجواء."]], ["حماسك قد يسبق التفاصيل.", "الروتين الطويل قد يُرهقك أكثر من غيرك.", "التفكير بصوت عالٍ قد يُربك الأشخاص الهادئين."], ["تدخل غرفة فتجد نفسك تتحدث مع شخص التقيته للتو.", "تخطر لك فكرة رائعة أثناء اجتماع ولا تطيق الانتظار لتشاركها.", "مهمة مملة تتحول عندك إلى قائمة أغانٍ ومنافسة صغيرة فقط لتنجزها."]], "G": ["تقدّر الهدوء والوفاء وفريقاً يعمل بانسجام. ويشعر الناس بالأمان معك.", [["ثابت", "تبقى متزناً حين يضطرب الآخرون."], ["مستمع جيد", "يشعر الناس أنهم مسموعون عندما يتحدثون إليك."], ["يُعتمد عليه", "الآخرون يعرفون أنك ستلتزم بما وعدت."]], ["قد تقول نعم وأنت تقصد لا.", "التغييرات السريعة قد تربكك أكثر مما تُظهر.", "إخفاء رأيك قد يترك الآخرين يخمّنون ما تريد."], ["الجميع يبدو مختلفاً في الرأي وأنت تبحث بهدوء عن حل وسط.", "تنقلب الخطة بين ليلة وضحاها وتحتاج لحظة لتلحق بها.", "تلاحظ أن صديقك ليس على ما يرام فتسأله إن كان بخير قبل الجميع."]], "B": ["تحب الحقائق والتنظيم وإنجاز الأمور بالشكل الصحيح. تفكر قبل أن تتكلم وتهتم بأن يكون العمل صحيحاً.", [["دقيق", "تلتقط تفاصيل يفوّتها الآخرون."], ["منطقي", "تزن الأدلة قبل أن تصل إلى استنتاج."], ["معايير عالية", "تهتم بجودة ما تنتجه."]], ["قد تتأخر في القرار لأنك تريد معلومات أكثر.", "المعايير العالية قد تبدو كأنها انتقاد.", "تجاوز الأحاديث الجانبية قد يجعلك تبدو بعيداً."], ["يذكر أحدهم رقماً وتريد أن تعرف مصدره.", "يبدأ مشروع بلا خطة وترى بالفعل أين سيتعثر.", "تعيد قراءة رسالتك ثلاث مرات قبل إرسالها."]]},AQ=[["فريقك يدور في حلقة مفرغة حول كيفية تقسيم مهمة كبيرة. ما غريزتك الأولى؟", ["R", "أقترح تقسيماً وأطلب من الجميع الالتزام به"], ["Y", "أفكر بصوت عالٍ مع الفريق حتى تظهر فكرة مثيرة"], ["G", "أسأل كل شخص عمّا يفضّله وأجد تقسيماً لا يزعج أحداً"], ["B", "أدوّن ما تحتاجه المهمة وأوزّع الأجزاء حسب الأشخاص"]], ["في منتصف العمل، تتغير قواعد المهمة. ما الذي يلفت انتباهك أولاً؟", ["B", "ما الذي تغيّر بالضبط وما الذي سيتعطل بسببه"], ["R", "اختيار أسرع طريقة للتكيّف ثم المتابعة"], ["G", "حماية الأجزاء التي كانت تعمل جيداً للفريق"], ["Y", "الزوايا الجديدة التي قد يفتحها هذا التغيير"]], ["صديقان يريدان فيلمين مختلفين لسهرة الأفلام. ماذا تفعل عادةً؟", ["G", "أقترح فيلماً وسطاً يعجب الاثنين"], ["B", "أسأل كل واحد لماذا اختار فيلمه ثم أقارن التقييمات"], ["R", "أعلن اختياري وأحجز التذاكر"], ["Y", "أمزح وأطرح خياراً ثالثاً غريباً"]], ["تنظّم مفاجأة عيد ميلاد. أي مهمة تتولاها؟", ["Y", "ابتكار لحظات المفاجأة الممتعة"], ["G", "التأكد من أن كل ضيف يشعر بالترحيب والراحة"], ["B", "البحث عن الأماكن والميزانيات والمواعيد"], ["R", "حجز المكان والموعد حتى يُحسم الأمر"]], ["عليك إخبار زميل أن الجزء الخاص به من العمل متأخر. كيف تبدأ؟", ["B", "أذكر التواريخ بدقة وما هو الناقص"], ["Y", "أتحدث معه بشكل ودّي أولاً ثم أدخل في الموضوع تدريجياً"], ["G", "أسأله كيف حاله وهل يحتاج إلى دعم"], ["R", "أقولها بوضوح وأطلب موعداً جديداً"]], ["تصل إلى مؤتمر ولا تعرف فيه إلا المنظّم. ما نمطك المعتاد؟", ["G", "أبقى مع شخص أو اثنين وأتحدث معهم بعمق"], ["Y", "أتنقل وألتقي بأكبر عدد ممكن من الناس"], ["R", "أتوجه إلى من يبدو مثيراً للاهتمام وأعرّف بنفسي"], ["B", "أبحث عن شخص يعرف موضوعاً أحبه وأتعمق معه فيه"]], ["تعرض فكرة على مجموعة صغيرة. كيف يكون عرضك عادةً؟", ["R", "أبدأ بالخلاصة والإجراء الذي أريده"], ["B", "أستعرض الأدلة خطوة بخطوة"], ["Y", "أروي قصة وأضيف أفكاراً كما تخطر لي"], ["G", "أتحدث بهدوء وأتوقف كثيراً وأدعو إلى ردود الفعل"]], ["عندما يتراكم الضغط، ماذا تلاحظ على نفسك؟", ["Y", "أتشتت وأتكلم أسرع"], ["R", "أفقد صبري وأريد القرارات الآن"], ["B", "أدقق كثيراً وأتردد دون مزيد من المعلومات"], ["G", "أصمت وأجد صعوبة في رفض الطلبات"]], ["أمامك عمل روتيني ممل ومتكرر. كيف تتجاوزه؟", ["B", "أتبع قائمة ثابتة وأشطب البنود"], ["Y", "أحوله إلى لعبة أو أشغّل موسيقى"], ["G", "أدخل في إيقاع هادئ وأحافظ على وتيرة ثابتة"], ["R", "أضبط مؤقتاً ضيقاً وأنجزه بسرعة"]], ["يقترح زميل إعادة تصميم عملية مألوفة. ما أول ما تتساءل عنه؟", ["G", "كيف سيغيّر هذا روتيننا اليومي؟"], ["R", "هل يمكن تجربته بسرعة والحكم من النتائج؟"], ["B", "ما الدليل على أنه ينجح فعلاً؟"], ["Y", "ما الأمور المثيرة التي قد يقود إليها؟"]]];
+var AR={C:{},X:{},Q:AQ};
+K.forEach(function(k){AR.C[k]={n:AC[k][0],c:C[k].c,t:AC[k][1],d:AC[k][2],tip:AC[k][3]};AR.X[k]={tc:X[k].tc,lead:AX[k][0],s:AX[k][1],w:AX[k][2],q:AX[k][3]}});
+function T(s){return lang==="ar"&&UI[s]?UI[s]:s}
+function optText(q,code){for(var n=1;n<q.length;n++)if(q[n][0]===code)return q[n][1]}
+var _h=home,_a=ask,_r=res;
+home=function(){view="home";_h()};ask=function(){view="ask";_a()};res=function(){view="res";_r()};
+function statics(){var a=lang==="ar";document.documentElement.lang=a?"ar":"en";document.documentElement.dir=a?"rtl":"ltr";
+document.getElementById("lg").innerHTML=dots()+" "+T("Colour Compass");
+document.getElementById("qrb").textContent=T("Show QR code");
+document.getElementById("lgb").textContent=a?"English":"العربية";
+ov.querySelector("h2").textContent=T("Scan to take the test");ov.querySelector("p").textContent=T("Point your phone camera at the code");
+document.getElementById("qrc").textContent=T("Close");document.title=T("Colour Compass: Which Colour Are You?")}
+function setLang(l){lang=l;C=l==="ar"?AR.C:EN.C;X=l==="ar"?AR.X:EN.X;Q=l==="ar"?AR.Q:EN.Q;statics();view==="ask"?ask():view==="res"?res():home()}
+document.getElementById("lgb").onclick=function(){setLang(lang==="ar"?"en":"ar")};
+var made=false;
+function showQR(){var u=location.href.split("#")[0];ov.style.display="flex";document.getElementById("qrurl").textContent=u;
+if(!made){try{new QRCode(document.getElementById("qrbox"),{text:u,width:260,height:260,correctLevel:QRCode.CorrectLevel.M});made=true}catch(e){document.getElementById("qrbox").textContent=u}}}
+function hideQR(){ov.style.display="none"}
+document.getElementById("qrb").onclick=showQR;document.getElementById("qrc").onclick=function(){hideQR();if(location.hash==="#qr")location.hash=""};
+ov.onclick=function(e){if(e.target===ov)hideQR()};document.getElementById("lg").onclick=home;
+window.addEventListener("hashchange",function(){location.hash==="#qr"?showQR():hideQR()});
+home();if(location.hash==="#qr")showQR();
+</script>
+</body>
+</html>
